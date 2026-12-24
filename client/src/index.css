@@ -19,3 +19,18 @@ body {
 
 h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
 .metric { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-control bg-primary px-4 py-2 text-sm font-semibold text-white transition duration-state ease-out hover:bg-[#4338CA] focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-control border border-line bg-card px-4 py-2 text-sm font-semibold text-ink transition duration-state ease-out hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input {
+    @apply w-full rounded-control border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition duration-state ease-out focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+}

@@ -1,0 +1,19 @@
+import { Building2, Briefcase, Users } from 'lucide-react';
+import DashboardShell from '../components/DashboardShell.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
+
+export default function RecruiterDashboard() {
+  const { user } = useAuth();
+  const firstName = user?.name?.split(' ')[0] || 'there';
+  return (
+    <DashboardShell
+      heading={`Welcome, ${firstName}`}
+      intro="Your recruiter account is ready. Company registration and verification come next — jobs can be published once an admin verifies your company."
+      nextSteps={[
+        { icon: Building2, title: 'Register your company', text: 'Create your company profile; it starts as pending until an admin verifies it.', phase: 'Phase 3' },
+        { icon: Briefcase, title: 'Post jobs', text: 'Publish roles with required skills once your company is verified.', phase: 'Phase 4' },
+        { icon: Users, title: 'Review applicants', text: 'See applicants ranked by explainable match score and shortlist candidates.', phase: 'Phase 5' },
+      ]}
+    />
+  );
+}
