@@ -11,6 +11,9 @@ import StudentDashboard from './pages/StudentDashboard.jsx';
 import RecruiterDashboard from './pages/RecruiterDashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import StudentProfilePage from './pages/StudentProfilePage.jsx';
+import RecruiterCompanyPage from './pages/RecruiterCompanyPage.jsx';
+import AdminCompaniesPage from './pages/AdminCompaniesPage.jsx';
 
 export default function App() {
   return (
@@ -25,18 +28,21 @@ export default function App() {
       <Route element={<ProtectedRoute role="student" />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<StudentDashboard />} />
+          <Route path="profile" element={<StudentProfilePage />} />
         </Route>
       </Route>
 
       <Route element={<ProtectedRoute role="recruiter" />}>
         <Route path="/recruiter" element={<RecruiterLayout />}>
           <Route index element={<RecruiterDashboard />} />
+          <Route path="company" element={<RecruiterCompanyPage />} />
         </Route>
       </Route>
 
       <Route element={<ProtectedRoute role="admin" />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="companies" element={<AdminCompaniesPage />} />
         </Route>
       </Route>
     </Routes>

@@ -1,0 +1,72 @@
+const { computeProfileCompletion } = require('./profileCompletion');
+
+function plain(doc) {
+  if (!doc) return null;
+  return typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
+}
+
+function publicProfile(profile) {
+  const data = plain(profile);
+  if (!data) return null;
+  const { total, breakdown } = computeProfileCompletion(data);
+  return {
+    id: String(data._id),
+    headline: data.headline || '',
+    bio: data.bio || '',
+    phone: data.phone || '',
+    location: data.location || '',
+    education: data.education || [],
+    skills: data.skills || [],
+    experience: data.experience || [],
+    projects: data.projects || [],
+    certifications: data.certifications || [],
+    preferences: {
+      jobTypes: [], locations: [], workModes: [], industries: [],
+      ...(data.preferences || {}),
+    },
+    profileCompletion: total,
+    completionBreakdown: breakdown,
+    createdAt: data.createdAt || null,
+    updatedAt: data.updatedAt || null,
+  };
+}
+
+function publicCompany(company) {
+  const data = plain(company);
+  if (!data) return null;
+  const owner = data.owner && typeof data.owner === 'object' && data.owner.email
+    ? { id: String(data.owner._id), name: data.owner.name, email: data.owner.email }
+    : { id: data.owner ? String(data.owner) : null };
+  return {
+    id: String(data._id),
+    owner,
+    name: data.name,
+    description: data.description || '',
+    industry: data.industry || '',
+    website: data.website || '',
+    location: data.location || '',
+    logo: data.logo || '',
+    verificationStatus: data.verificationStatus,
+    verifiedAt: data.verifiedAt || null,
+    rejectionReason: data.rejectionReason || '',
+    createdAt: data.createdAt || null,
+    updatedAt: data.updatedAt || null,
+  };
+}
+
+function publicNotification(notification) {
+  const data = plain(notification);
+  if (!data) return null;
+  return {
+    id: String(data._id),
+    type: data.type,
+    title: data.title,
+    message: data.message,
+    link: data.link || '',
+    isRead: data.isRead === true,
+    metadata: data.metadata || null,
+    createdAt: data.createdAt || null,
+  };
+}
+
+module.exports = { publicProfile, publicCompany, publicNotification };

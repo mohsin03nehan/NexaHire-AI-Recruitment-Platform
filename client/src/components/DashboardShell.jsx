@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CalendarDays, Mail, ShieldCheck } from 'lucide-react';
 import RoleBadge from './RoleBadge.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -48,16 +49,19 @@ export default function DashboardShell({ heading, intro, nextSteps }) {
       <section aria-label="What comes next">
         <h2 className="font-heading text-lg font-semibold">What comes next</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
-          {nextSteps.map(({ icon: Icon, title, text, phase }) => (
-            <article key={title} className="rounded-card border border-line bg-card p-5 shadow-card">
+          {nextSteps.map(({ icon: Icon, title, text, phase, to }) => {
+            const CardTag = to ? Link : 'article';
+            return (
+            <CardTag key={title} {...(to ? { to } : {})} className="block rounded-card border border-line bg-card p-5 shadow-card transition duration-state ease-out hover:border-primary/40">
               <div className="flex items-center justify-between gap-2">
                 <Icon size={22} className="text-primary" />
                 <span className="rounded-pill bg-pending-bg px-2.5 py-0.5 text-xs font-semibold text-pending-text">{phase}</span>
               </div>
               <h3 className="mt-3 font-heading font-semibold">{title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-            </article>
-          ))}
+            </CardTag>
+            );
+          })}
         </div>
       </section>
     </div>

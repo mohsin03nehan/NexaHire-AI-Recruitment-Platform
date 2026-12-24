@@ -8,9 +8,9 @@ export default function StudentDashboard() {
   return (
     <DashboardShell
       heading={`Welcome, ${firstName}`}
-      intro="Your student account is ready. Profile, job matching and AI career tools arrive in the next phases — nothing here is placeholder data."
+      intro="Your student account is ready. Complete your profile now; job matching and AI career tools arrive in the next phases."
       nextSteps={[
-        { icon: UserRound, title: 'Complete your profile', text: 'Education, skills, projects and preferences with a transparent completion percentage.', phase: 'Phase 3' },
+        { icon: UserRound, title: 'Complete your profile', text: 'Education, skills, projects and preferences with a transparent completion percentage.', phase: 'Available now', to: '/student/profile' },
         { icon: Briefcase, title: 'Browse matched jobs', text: 'Search verified jobs and see exactly why each match score was given.', phase: 'Phase 4' },
         { icon: FileText, title: 'Analyze your resume', text: 'Upload a private PDF resume and get AI feedback plus a skill gap roadmap.', phase: 'Phases 5–6' },
       ]}

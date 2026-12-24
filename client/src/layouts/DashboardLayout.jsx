@@ -1,13 +1,22 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import RoleBadge from '../components/RoleBadge.jsx';
+import NotificationBell from '../components/NotificationBell.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+
+function navClass({ isActive }) {
+  return `flex items-center gap-3 rounded-control px-3 py-2 text-sm transition duration-state ease-out ${
+    isActive
+      ? 'bg-primary-container font-semibold text-primary-onContainer'
+      : 'font-medium text-muted hover:bg-canvas hover:text-ink'
+  }`;
+}
 
 // Shared shell for the three role dashboards: 240px sidebar on desktop,
 // collapsible menu under 768px, per the locked design system.
-export default function DashboardLayout({ title, upcoming = [] }) {
+export default function DashboardLayout({ title, links = [], upcoming = [] }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,18 +28,25 @@ export default function DashboardLayout({ title, upcoming = [] }) {
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-line px-5 py-4">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-5 py-4">
         <Logo to="/" />
+        <NotificationBell />
       </div>
       <nav className="flex-1 px-3 py-4" aria-label={`${title} navigation`}>
-        <NavLink
-          to="."
-          end
-          onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-3 rounded-control bg-primary-container px-3 py-2 text-sm font-semibold text-primary-onContainer"
-        >
-          <LayoutDashboard size={18} /> Overview
-        </NavLink>
+        <ul className="space-y-1">
+          <li>
+            <NavLink to="." end onClick={() => setMenuOpen(false)} className={navClass}>
+              <LayoutDashboard size={18} /> Overview
+            </NavLink>
+          </li>
+          {links.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <NavLink to={to} onClick={() => setMenuOpen(false)} className={navClass}>
+                <Icon size={18} /> {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
         {upcoming.length > 0 && (
           <>
             <p className="px-3 pb-1 pt-6 text-xs font-semibold uppercase tracking-wide text-muted">
@@ -73,15 +89,18 @@ export default function DashboardLayout({ title, upcoming = [] }) {
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-card px-4 py-3 md:hidden">
           <Logo to="/" />
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            className="rounded-control border border-line p-2 text-ink"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-label="Toggle navigation menu"
+              className="rounded-control border border-line p-2 text-ink"
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </header>
         {menuOpen && (
           <div className="border-b border-line bg-card md:hidden">{sidebar}</div>

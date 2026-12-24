@@ -35,3 +35,27 @@ export function dashboardPathFor(role) {
   if (role === 'admin') return '/admin';
   return '/login';
 }
+
+export const studentApi = {
+  getProfile: () => apiFetch('/student/profile'),
+  updateProfile: (payload) => apiFetch('/student/profile', { method: 'PUT', body: JSON.stringify(payload) }),
+};
+
+export const recruiterApi = {
+  getCompany: () => apiFetch('/recruiter/company'),
+  createCompany: (payload) => apiFetch('/recruiter/company', { method: 'POST', body: JSON.stringify(payload) }),
+  updateCompany: (payload) => apiFetch('/recruiter/company', { method: 'PUT', body: JSON.stringify(payload) }),
+};
+
+export const adminApi = {
+  listCompanies: (status) => apiFetch(`/admin/companies${status ? `?status=${status}` : ''}`),
+  verifyCompany: (id) => apiFetch(`/admin/companies/${id}/verify`, { method: 'PATCH' }),
+  rejectCompany: (id, reason) => apiFetch(`/admin/companies/${id}/reject`, {
+    method: 'PATCH', body: JSON.stringify({ reason }),
+  }),
+};
+
+export const notificationApi = {
+  list: () => apiFetch('/notifications'),
+  markRead: (id) => apiFetch(`/notifications/${id}/read`, { method: 'PATCH' }),
+};
