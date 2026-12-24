@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-primary: #4F46E5;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+}
+
+body {
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+.metric { font-variant-numeric: tabular-nums; }
