@@ -61,7 +61,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-card border border-line bg-card shadow-card" role="menu" aria-label="Notifications">
+        <div className="absolute right-0 z-30 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-card border border-line bg-card shadow-card md:left-0 md:right-auto" role="menu" aria-label="Notifications">
           <div className="border-b border-line px-4 py-3">
             <p className="font-heading text-sm font-semibold">Notifications</p>
           </div>
