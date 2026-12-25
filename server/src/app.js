@@ -7,6 +7,7 @@ const { dbStatus } = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const { studentRoutes, recruiterRoutes, adminRoutes, notificationRoutes } = require('./routes/coreRoutes');
+const { recruiterJobRoutes, jobRoutes } = require('./routes/jobRoutes');
 
 const app = express();
 app.disable('x-powered-by');
@@ -48,6 +49,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/student', studentRoutes);
 app.use('/api/recruiter', recruiterRoutes);
+app.use('/api/recruiter', recruiterJobRoutes);
+app.use('/api/jobs', jobRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 

@@ -14,6 +14,10 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import StudentProfilePage from './pages/StudentProfilePage.jsx';
 import RecruiterCompanyPage from './pages/RecruiterCompanyPage.jsx';
 import AdminCompaniesPage from './pages/AdminCompaniesPage.jsx';
+import StudentJobsPage from './pages/StudentJobsPage.jsx';
+import StudentJobDetailPage from './pages/StudentJobDetailPage.jsx';
+import RecruiterJobsPage from './pages/RecruiterJobsPage.jsx';
+import RecruiterJobFormPage from './pages/RecruiterJobFormPage.jsx';
 
 export default function App() {
   return (
@@ -29,6 +33,8 @@ export default function App() {
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<StudentDashboard />} />
           <Route path="profile" element={<StudentProfilePage />} />
+          <Route path="jobs" element={<StudentJobsPage />} />
+          <Route path="jobs/:id" element={<StudentJobDetailPage />} />
         </Route>
       </Route>
 
@@ -36,6 +42,9 @@ export default function App() {
         <Route path="/recruiter" element={<RecruiterLayout />}>
           <Route index element={<RecruiterDashboard />} />
           <Route path="company" element={<RecruiterCompanyPage />} />
+          <Route path="jobs" element={<RecruiterJobsPage />} />
+          <Route path="jobs/new" element={<RecruiterJobFormPage />} />
+          <Route path="jobs/:id/edit" element={<RecruiterJobFormPage />} />
         </Route>
       </Route>
 

@@ -8,10 +8,10 @@ export default function RecruiterDashboard() {
   return (
     <DashboardShell
       heading={`Welcome, ${firstName}`}
-      intro="Your recruiter account is ready. Register your company for admin verification — jobs can be published once it is verified."
+      intro="Your recruiter account is ready. Register your company for admin verification, then publish jobs students can match against."
       nextSteps={[
         { icon: Building2, title: 'Register your company', text: 'Create your company profile; it starts as pending until an admin verifies it.', phase: 'Available now', to: '/recruiter/company' },
-        { icon: Briefcase, title: 'Post jobs', text: 'Publish roles with required skills once your company is verified.', phase: 'Phase 4' },
+        { icon: Briefcase, title: 'Post jobs', text: 'Publish roles with required skills once your company is verified.', phase: 'Available now', to: '/recruiter/jobs' },
         { icon: Users, title: 'Review applicants', text: 'See applicants ranked by explainable match score and shortlist candidates.', phase: 'Phase 5' },
       ]}
     />

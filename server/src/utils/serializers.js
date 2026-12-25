@@ -69,4 +69,46 @@ function publicNotification(notification) {
   };
 }
 
-module.exports = { publicProfile, publicCompany, publicNotification };
+function publicJob(job, match) {
+  const data = plain(job);
+  if (!data) return null;
+  const company = data.company && typeof data.company === 'object' && data.company.name
+    ? {
+      id: String(data.company._id),
+      name: data.company.name,
+      industry: data.company.industry || '',
+      location: data.company.location || '',
+      logo: data.company.logo || '',
+      verificationStatus: data.company.verificationStatus,
+    }
+    : { id: data.company ? String(data.company) : null };
+  const result = {
+    id: String(data._id),
+    company,
+    createdBy: data.createdBy ? String(data.createdBy._id || data.createdBy) : null,
+    title: data.title,
+    description: data.description || '',
+    responsibilities: data.responsibilities || [],
+    requiredSkills: data.requiredSkills || [],
+    preferredSkills: data.preferredSkills || [],
+    location: data.location || '',
+    jobType: data.jobType,
+    workMode: data.workMode,
+    experienceLevel: data.experienceLevel,
+    educationLevel: data.educationLevel || 'none',
+    salary: {
+      min: data.salary && data.salary.min !== undefined ? data.salary.min : null,
+      max: data.salary && data.salary.max !== undefined ? data.salary.max : null,
+      currency: (data.salary && data.salary.currency) || 'PKR',
+    },
+    deadline: data.deadline || null,
+    status: data.status,
+    publishedAt: data.publishedAt || null,
+    createdAt: data.createdAt || null,
+    updatedAt: data.updatedAt || null,
+  };
+  if (match) result.match = match;
+  return result;
+}
+
+module.exports = { publicProfile, publicCompany, publicNotification, publicJob };

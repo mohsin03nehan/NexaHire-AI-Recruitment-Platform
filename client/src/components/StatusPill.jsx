@@ -2,6 +2,9 @@ const styles = {
   verified: 'bg-verified-bg text-verified-text',
   pending: 'bg-pending-bg text-pending-text',
   rejected: 'bg-error-bg text-error',
+  published: 'bg-verified-bg text-verified-text',
+  draft: 'bg-pending-bg text-pending-text',
+  closed: 'bg-canvas text-muted',
 };
 
 export default function StatusPill({ status }) {

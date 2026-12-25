@@ -45,6 +45,23 @@ export const recruiterApi = {
   getCompany: () => apiFetch('/recruiter/company'),
   createCompany: (payload) => apiFetch('/recruiter/company', { method: 'POST', body: JSON.stringify(payload) }),
   updateCompany: (payload) => apiFetch('/recruiter/company', { method: 'PUT', body: JSON.stringify(payload) }),
+  listJobs: () => apiFetch('/recruiter/jobs'),
+  getJob: (id) => apiFetch(`/recruiter/jobs/${id}`),
+  createJob: (payload) => apiFetch('/recruiter/jobs', { method: 'POST', body: JSON.stringify(payload) }),
+  updateJob: (id, payload) => apiFetch(`/recruiter/jobs/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  publishJob: (id) => apiFetch(`/recruiter/jobs/${id}/publish`, { method: 'PATCH' }),
+  closeJob: (id) => apiFetch(`/recruiter/jobs/${id}/close`, { method: 'PATCH' }),
+  deleteJob: (id) => apiFetch(`/recruiter/jobs/${id}`, { method: 'DELETE' }),
+};
+
+export const jobsApi = {
+  list: (params = {}) => {
+    const query = new URLSearchParams(
+      Object.entries(params).filter(([, value]) => value !== '' && value !== undefined && value !== null),
+    ).toString();
+    return apiFetch(`/jobs${query ? `?${query}` : ''}`);
+  },
+  get: (id) => apiFetch(`/jobs/${id}`),
 };
 
 export const adminApi = {
