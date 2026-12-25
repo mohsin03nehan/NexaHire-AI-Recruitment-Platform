@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, MapPin, Pencil, Plus, Send, Trash2, XCircle } from 'lucide-react';
+import { Briefcase, MapPin, Pencil, Plus, Send, Trash2, Users, XCircle } from 'lucide-react';
 import StatusPill from '../components/StatusPill.jsx';
 import { formatDate, formatSalary } from '../components/JobBits.jsx';
 import { recruiterApi } from '../services/api.js';
@@ -125,6 +125,9 @@ export default function RecruiterJobsPage() {
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <Link to={`/recruiter/jobs/${job.id}/applicants`} className="btn-secondary">
+                    <Users size={15} className="mr-1.5" /> Applicants
+                  </Link>
                   <Link to={`/recruiter/jobs/${job.id}/edit`} className="btn-secondary">
                     <Pencil size={15} className="mr-1.5" /> Edit
                   </Link>

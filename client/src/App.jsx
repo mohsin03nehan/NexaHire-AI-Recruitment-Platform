@@ -18,6 +18,11 @@ import StudentJobsPage from './pages/StudentJobsPage.jsx';
 import StudentJobDetailPage from './pages/StudentJobDetailPage.jsx';
 import RecruiterJobsPage from './pages/RecruiterJobsPage.jsx';
 import RecruiterJobFormPage from './pages/RecruiterJobFormPage.jsx';
+import StudentResumesPage from './pages/StudentResumesPage.jsx';
+import StudentApplicationsPage from './pages/StudentApplicationsPage.jsx';
+import StudentApplicationDetailPage from './pages/StudentApplicationDetailPage.jsx';
+import RecruiterApplicantsPage from './pages/RecruiterApplicantsPage.jsx';
+import RecruiterApplicantsIndexPage from './pages/RecruiterApplicantsIndexPage.jsx';
 
 export default function App() {
   return (
@@ -35,6 +40,9 @@ export default function App() {
           <Route path="profile" element={<StudentProfilePage />} />
           <Route path="jobs" element={<StudentJobsPage />} />
           <Route path="jobs/:id" element={<StudentJobDetailPage />} />
+          <Route path="resumes" element={<StudentResumesPage />} />
+          <Route path="applications" element={<StudentApplicationsPage />} />
+          <Route path="applications/:id" element={<StudentApplicationDetailPage />} />
         </Route>
       </Route>
 
@@ -45,6 +53,8 @@ export default function App() {
           <Route path="jobs" element={<RecruiterJobsPage />} />
           <Route path="jobs/new" element={<RecruiterJobFormPage />} />
           <Route path="jobs/:id/edit" element={<RecruiterJobFormPage />} />
+          <Route path="jobs/:jobId/applicants" element={<RecruiterApplicantsPage />} />
+          <Route path="applicants" element={<RecruiterApplicantsIndexPage />} />
         </Route>
       </Route>
 

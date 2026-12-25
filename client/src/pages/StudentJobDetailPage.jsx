@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, CalendarDays, MapPin, Wallet } from 'lucide-react';
 import {
   EDUCATION_LABELS, EXPERIENCE_LABELS, JOB_TYPE_LABELS, MatchBadge, SkillChips,
   WORK_MODE_LABELS, formatDate, formatSalary,
 } from '../components/JobBits.jsx';
-import { jobsApi } from '../services/api.js';
+import { applicationApi, jobsApi, resumeApi } from '../services/api.js';
 
 const FACTORS = [
   ['skills', 'Skills'],
@@ -34,16 +34,56 @@ function BreakdownBar({ label, factor }) {
 
 export default function StudentJobDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [applyOpen, setApplyOpen] = useState(false);
+  const [resumes, setResumes] = useState([]);
+  const [resumeId, setResumeId] = useState('');
+  const [coverNote, setCoverNote] = useState('');
+  const [existingApplication, setExistingApplication] = useState(null);
+  const [applying, setApplying] = useState(false);
+  const [applyError, setApplyError] = useState('');
 
   useEffect(() => {
     jobsApi.get(id)
       .then((data) => setJob(data.job))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
+    resumeApi.list()
+      .then((data) => {
+        const list = data.resumes || [];
+        setResumes(list);
+        const primary = list.find((resume) => resume.isPrimary) || list[0];
+        if (primary) setResumeId(primary.id);
+      })
+      .catch(() => {});
+    applicationApi.listMine()
+      .then((data) => {
+        const found = (data.applications || []).find(
+          (application) => application.job.id === id);
+        if (found) setExistingApplication(found);
+      })
+      .catch(() => {});
   }, [id]);
+
+  async function submitApplication(event) {
+    event.preventDefault();
+    setApplying(true);
+    setApplyError('');
+    try {
+      const data = await applicationApi.apply({
+        jobId: id,
+        resumeId: resumeId || undefined,
+        coverNote,
+      });
+      navigate(`/student/applications/${data.application.id}`);
+    } catch (err) {
+      setApplyError(err.message);
+      setApplying(false);
+    }
+  }
 
   if (loading) return <p className="text-muted">Loading job…</p>;
   if (error || !job) {
@@ -103,13 +143,26 @@ export default function StudentJobDetailPage() {
           Education asked for: {EDUCATION_LABELS[job.educationLevel] || job.educationLevel}
         </p>
         <div className="mt-5 border-t border-line pt-5">
-          <button type="button" disabled className="btn-primary" aria-disabled="true">
-            Apply — applications arrive in Phase 5
-          </button>
-          <p className="mt-2 text-sm text-muted">
-            Applying opens in the next phase. Complete your profile meanwhile so your
-            match score is accurate.
-          </p>
+          {existingApplication ? (
+            <>
+              <p className="text-sm font-medium text-verified-text">
+                You have applied to this job. Current status: {existingApplication.status}.
+              </p>
+              <Link to={`/student/applications/${existingApplication.id}`} className="btn-primary mt-3">
+                View application
+              </Link>
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={() => setApplyOpen(true)} className="btn-primary">
+                Apply for this job
+              </button>
+              <p className="mt-2 text-sm text-muted">
+                Your profile and match score are captured when you apply, so the
+                recruiter sees exactly what you submitted.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -140,6 +193,66 @@ export default function StudentJobDetailPage() {
             />
           </div>
         </section>
+      )}
+
+      {applyOpen && (
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-ink/40 px-4" role="dialog" aria-modal="true" aria-label="Apply for this job">
+          <form
+            onSubmit={submitApplication}
+            className="w-full max-w-lg rounded-card border border-line bg-card p-6 shadow-card"
+          >
+            <h2 className="font-heading text-lg font-semibold">Apply for {job.title}</h2>
+            <p className="mt-1 text-sm text-muted">
+              Choose the resume version to attach. It is shared only with this
+              recruiter through a private download.
+            </p>
+            {applyError && (
+              <p className="mt-3 rounded-control border border-error/40 bg-error-bg px-3 py-2 text-sm text-error" role="alert">
+                {applyError}
+              </p>
+            )}
+            <label className="label mt-4" htmlFor="apply-resume">Resume</label>
+            {resumes.length > 0 ? (
+              <select
+                id="apply-resume"
+                className="input"
+                value={resumeId}
+                onChange={(event) => setResumeId(event.target.value)}
+              >
+                {resumes.map((resume) => (
+                  <option key={resume.id} value={resume.id}>
+                    {resume.originalName} — version {resume.version}{resume.isPrimary ? ' (primary)' : ''}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <p className="text-sm text-muted">
+                No resume uploaded yet.{' '}
+                <Link to="/student/resumes" className="font-semibold text-primary underline">
+                  Upload a PDF resume
+                </Link>{' '}
+                first, or apply without one.
+              </p>
+            )}
+            <label className="label mt-4" htmlFor="apply-cover">Cover note (optional)</label>
+            <textarea
+              id="apply-cover"
+              className="input min-h-28"
+              maxLength={2000}
+              value={coverNote}
+              onChange={(event) => setCoverNote(event.target.value)}
+              placeholder="Tell the recruiter why you fit this role"
+            />
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <button type="button" disabled={applying} onClick={() => setApplyOpen(false)} className="btn-secondary">
+                Cancel
+              </button>
+              <button type="submit" disabled={applying} className="btn-primary">
+                {applying ? 'Submitting…' : 'Submit application'}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       <section className="rounded-card border border-line bg-card p-6 shadow-card">

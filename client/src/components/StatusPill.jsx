@@ -5,6 +5,11 @@ const styles = {
   published: 'bg-verified-bg text-verified-text',
   draft: 'bg-pending-bg text-pending-text',
   closed: 'bg-canvas text-muted',
+  applied: 'bg-primary-container text-primary-onContainer',
+  shortlisted: 'bg-verified-bg text-verified-text',
+  interview: 'bg-pending-bg text-pending-text',
+  hired: 'bg-verified-bg text-verified-text',
+  withdrawn: 'bg-canvas text-muted',
 };
 
 export default function StatusPill({ status }) {

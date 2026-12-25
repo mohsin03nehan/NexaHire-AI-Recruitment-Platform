@@ -12,7 +12,7 @@ export default function StudentDashboard() {
       nextSteps={[
         { icon: UserRound, title: 'Complete your profile', text: 'Education, skills, projects and preferences with a transparent completion percentage.', phase: 'Available now', to: '/student/profile' },
         { icon: Briefcase, title: 'Browse matched jobs', text: 'Search verified jobs and see exactly why each match score was given.', phase: 'Available now', to: '/student/jobs' },
-        { icon: FileText, title: 'Analyze your resume', text: 'Upload a private PDF resume and get AI feedback plus a skill gap roadmap.', phase: 'Phases 5–6' },
+        { icon: FileText, title: 'Upload your resume', text: 'Keep private PDF versions ready and attach one when you apply. AI feedback arrives in Phase 6.', phase: 'Available now', to: '/student/resumes' },
       ]}
     />
   );

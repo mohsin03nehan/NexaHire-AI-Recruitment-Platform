@@ -76,3 +76,72 @@ export const notificationApi = {
   list: () => apiFetch('/notifications'),
   markRead: (id) => apiFetch(`/notifications/${id}/read`, { method: 'PATCH' }),
 };
+
+async function apiUpload(path, formData) {
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      method: 'POST', credentials: 'include', body: formData,
+    });
+  } catch {
+    const err = new Error('Cannot reach the server. Check that the API is running and try again');
+    err.status = 0;
+    throw err;
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || 'Upload failed. Try again');
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+// Downloads go through the authorized API endpoint, never a public URL.
+export async function downloadResume(resume) {
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/resumes/${resume.id}/download`, { credentials: 'include' });
+  } catch {
+    throw new Error('Cannot reach the server. Check that the API is running and try again');
+  }
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.message || 'Download failed. Try again');
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = resume.originalName || 'resume.pdf';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export const resumeApi = {
+  list: () => apiFetch('/student/resumes'),
+  upload: (file) => {
+    const formData = new FormData();
+    formData.append('resume', file);
+    return apiUpload('/student/resumes', formData);
+  },
+  setPrimary: (id) => apiFetch(`/student/resumes/${id}/primary`, { method: 'PATCH' }),
+  remove: (id) => apiFetch(`/student/resumes/${id}`, { method: 'DELETE' }),
+};
+
+export const applicationApi = {
+  apply: (payload) => apiFetch('/student/applications', {
+    method: 'POST', body: JSON.stringify(payload),
+  }),
+  listMine: () => apiFetch('/student/applications'),
+  getMine: (id) => apiFetch(`/student/applications/${id}`),
+  withdraw: (id) => apiFetch(`/student/applications/${id}/withdraw`, {
+    method: 'PATCH', body: JSON.stringify({}),
+  }),
+  listForJob: (jobId) => apiFetch(`/recruiter/jobs/${jobId}/applications`),
+  updateStatus: (id, status, note = '') => apiFetch(`/recruiter/applications/${id}/status`, {
+    method: 'PATCH', body: JSON.stringify({ status, note }),
+  }),
+};

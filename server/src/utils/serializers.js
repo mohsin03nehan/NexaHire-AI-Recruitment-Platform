@@ -111,4 +111,51 @@ function publicJob(job, match) {
   return result;
 }
 
-module.exports = { publicProfile, publicCompany, publicNotification, publicJob };
+
+// Resume metadata only: extractedText and storagePath never leave the API.
+function publicResume(resume) {
+  const data = plain(resume);
+  if (!data) return null;
+  return {
+    id: String(data._id),
+    originalName: data.originalName,
+    mimeType: data.mimeType,
+    size: data.size,
+    version: data.version || 1,
+    isPrimary: data.isPrimary === true,
+    createdAt: data.createdAt || null,
+    updatedAt: data.updatedAt || null,
+  };
+}
+
+function publicApplication(application, extras = {}) {
+  const data = plain(application);
+  if (!data) return null;
+  const result = {
+    id: String(data._id),
+    job: extras.job || { id: data.job ? String(data.job._id || data.job) : null },
+    student: extras.student || { id: data.student ? String(data.student._id || data.student) : null },
+    resume: extras.resume !== undefined
+      ? extras.resume
+      : (data.resume ? { id: String(data.resume._id || data.resume) } : null),
+    coverNote: data.coverNote || '',
+    status: data.status,
+    statusHistory: (data.statusHistory || []).map((entry) => ({
+      status: entry.status,
+      note: entry.note || '',
+      changedBy: entry.changedBy ? String(entry.changedBy._id || entry.changedBy) : null,
+      createdAt: entry.createdAt || null,
+    })),
+    matchScore: data.matchScore ?? null,
+    matchBreakdown: data.matchBreakdown || null,
+    createdAt: data.createdAt || null,
+    updatedAt: data.updatedAt || null,
+  };
+  if (extras.profileSnapshot !== undefined) result.profileSnapshot = extras.profileSnapshot;
+  if (extras.profileSummary !== undefined) result.profileSummary = extras.profileSummary;
+  return result;
+}
+
+module.exports = {
+  publicProfile, publicCompany, publicNotification, publicJob, publicResume, publicApplication,
+};
